@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Inventario de Libros</title>
+</head>
+<body>
+    <form id="form">
+        <input id="autor" placeholder="Autor" required>
+        <input id="titulo" placeholder="Título" required>
+        <button type="submit">Guardar</button>
+    </form>
+    <ul id="lista"></ul>
+    <script>
+        const API = 'http://localhost:3000/libros';
+        const cargar = async () => {
+        const res = await fetch(API);
+        const libros = await res.json();
+        document.getElementById('lista').innerHTML = libros
+        .map(l => `<li>${l.titulo} - ${l.autor}</li>`).join('');
+    };
+    document.getElementById('form').onsubmit = async (e) => {
+        e.preventDefault();
+        await fetch(API, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            autor: document.getElementById('autor').value,
+            titulo: document.getElementById('titulo').value
+        })
+        });
+        e.target.reset();
+        cargar();
+    };
+    cargar();
+    s</script>
+</body>
+</html>
